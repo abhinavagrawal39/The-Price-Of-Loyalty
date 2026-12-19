@@ -1,0 +1,107 @@
+[
+  {
+    "file": "bbl_male_json.zip",
+    "url": "https://cricsheet.org/downloads/bbl_male_json.zip",
+    "sha256": "17b927767189d5b4aca03e0345682c1a3fd8e6eac6f20886734749d6d58c9e09"
+  },
+  {
+    "file": "wbb_json.zip",
+    "url": "https://cricsheet.org/downloads/wbb_json.zip",
+    "sha256": "107fa531320e994b36d9b6d4d1866a78af367300cb5b9a5ee5da9a87b81cd57f"
+  },
+  {
+    "file": "2011.html",
+    "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Big_Bash_League_season",
+    "sha256": "edea6dea5b743396dbd8423138b5e098394e7c1144c282925d73696cab025ab5"
+  },
+  {
+    "file": "2012.html",
+    "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Big_Bash_League_season",
+    "sha256": "c5ebfc44020abd74170bb00695a357274dca1bf9baec1bffcbf202a9e868e3eb"
+  },
+  {
+    "file": "2013.html",
+    "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Big_Bash_League_season",
+    "sha256": "62086b8acfc2f0559b8a5fa8faf230982d843b89a70a6197a8a4a516ba1ddf78"
+  },
+  {
+    "file": "2014.html",
+    "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Big_Bash_League_season",
+    "sha256": "9fe36ae2a193abbf28a74e6e7dfab4882086bc6d04874989886e92f92f2cfb2c"
+  },
+  {
+    "file": "2015.html",
+    "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Big_Bash_League_season",
+    "sha256": "3da4fdf1a15e27d1b239ce37eb3363b6e1350f62540f6144d05b32887f990671"
+  },
+  {
+    "file": "2016.html",
+    "url": "https://en.wikipedia.org/wiki/2016%E2%80%9317_Big_Bash_League_season",
+    "sha256": "158352f61d7ee86bd23c7d2d08ec3ef6153243d96becc45e418599547229d5f3"
+  },
+  {
+    "file": "2017.html",
+    "url": "https://en.wikipedia.org/wiki/2017%E2%80%9318_Big_Bash_League_season",
+    "sha256": "39f7993c9e52f6e5d2c3cb7a6a961817f25ede8808314c1a23a66caf0e25e8ff"
+  },
+  {
+    "file": "2018.html",
+    "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Big_Bash_League_season",
+    "sha256": "23ab8c056fb0a262cd945c8ce80aab3ff9539ab19b2faaff1520359d42bdcb3d"
+  },
+  {
+    "file": "2019.html",
+    "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Big_Bash_League_season",
+    "sha256": "9af8ae41043b7ede65273b4474062b2f1cb6fc726fce70b70e86868e7844a219"
+  },
+  {
+    "file": "2020.html",
+    "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Big_Bash_League_season",
+    "sha256": "62f6560f5ac6a0d10689c6034c1b2fa84109d18c757b1ac174da117a40d0f08b"
+  },
+  {
+    "file": "2021.html",
+    "url": "https://en.wikipedia.org/wiki/2021%E2%80%9322_Big_Bash_League_season",
+    "sha256": "55fb8601165511072785cf073b536204a3b7c25a8eca3660928421f5fb2a8b13"
+  },
+  {
+    "file": "2022.html",
+    "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Big_Bash_League_season",
+    "sha256": "8a23ae2b26d46f7d877f2c25f494e6f9926c5f9024342a8a862f7ea97d0b1383"
+  },
+  {
+    "file": "2023.html",
+    "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Big_Bash_League_season",
+    "sha256": "70c75d3fd7c71395f0e70b1c0f26140b84bd9c46cc2fec144bda89037c765835"
+  },
+  {
+    "file": "2024.html",
+    "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Big_Bash_League_season",
+    "sha256": "20ceca7896d296c1dfdd70eb6f9d62b7df631f7c8eabc42a9d601169a779df41"
+  },
+  {
+    "file": "2025.html",
+    "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Big_Bash_League_season",
+    "sha256": "861ab1ff80bbdc4d534f7fd863d93b0f74144c869613cf95649051ac3329ffd8"
+  },
+  {
+    "file": "women-2015.html",
+    "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Women%27s_Big_Bash_League_season",
+    "sha256": "5ebc97e4aa54b4606a8bd311405050802f3badc7967c82793a5b13f56fac805d"
+  },
+  {
+    "file": "women-2016.html",
+    "url": "https://en.wikipedia.org/wiki/2016%E2%80%9317_Women%27s_Big_Bash_League_season",
+    "sha256": "d4a04a5ecd0f918e4d67698f729c0d623193e7e64cf9a1a682a381273e21da5b"
+  },
+  {
+    "file": "women-2017.html",
+    "url": "https://en.wikipedia.org/wiki/2017%E2%80%9318_Women%27s_Big_Bash_League_season",
+    "sha256": "d9020ebce3b5cb35f61d7895f028d810d8b9980990c077b3c36f0570df9df7ad"
+  },
+  {
+    "file": "women-2018.html",
+    "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Women%27s_Big_Bash_League_season",
+    "sha256": "162a663e239e60288fb4bdbc88468856a8074a2d6f39fc72fe6e094edb4cab0c"
+  }
+]

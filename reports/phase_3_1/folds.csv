@@ -1,0 +1,166 @@
+fold,season,role
+1,2011-12,warmup
+1,2012-13,warmup
+1,2013-14,train
+1,2014-15,validation
+1,2015-16,evaluation
+1,2016-17,unused future
+1,2017-18,unused future
+1,2018-19,unused future
+1,2019-20,unused future
+1,2020-21,unused future
+1,2021-22,unused future
+1,2022-23,unused future
+1,2023-24,unused future
+1,2024-25,unused future
+1,2025-26,unused future
+2,2011-12,warmup
+2,2012-13,warmup
+2,2013-14,train
+2,2014-15,train
+2,2015-16,validation
+2,2016-17,evaluation
+2,2017-18,unused future
+2,2018-19,unused future
+2,2019-20,unused future
+2,2020-21,unused future
+2,2021-22,unused future
+2,2022-23,unused future
+2,2023-24,unused future
+2,2024-25,unused future
+2,2025-26,unused future
+3,2011-12,warmup
+3,2012-13,warmup
+3,2013-14,train
+3,2014-15,train
+3,2015-16,train
+3,2016-17,validation
+3,2017-18,evaluation
+3,2018-19,unused future
+3,2019-20,unused future
+3,2020-21,unused future
+3,2021-22,unused future
+3,2022-23,unused future
+3,2023-24,unused future
+3,2024-25,unused future
+3,2025-26,unused future
+4,2011-12,warmup
+4,2012-13,warmup
+4,2013-14,train
+4,2014-15,train
+4,2015-16,train
+4,2016-17,train
+4,2017-18,validation
+4,2018-19,evaluation
+4,2019-20,unused future
+4,2020-21,unused future
+4,2021-22,unused future
+4,2022-23,unused future
+4,2023-24,unused future
+4,2024-25,unused future
+4,2025-26,unused future
+5,2011-12,warmup
+5,2012-13,warmup
+5,2013-14,train
+5,2014-15,train
+5,2015-16,train
+5,2016-17,train
+5,2017-18,train
+5,2018-19,validation
+5,2019-20,evaluation
+5,2020-21,unused future
+5,2021-22,unused future
+5,2022-23,unused future
+5,2023-24,unused future
+5,2024-25,unused future
+5,2025-26,unused future
+6,2011-12,warmup
+6,2012-13,warmup
+6,2013-14,train
+6,2014-15,train
+6,2015-16,train
+6,2016-17,train
+6,2017-18,train
+6,2018-19,train
+6,2019-20,validation
+6,2020-21,evaluation
+6,2021-22,unused future
+6,2022-23,unused future
+6,2023-24,unused future
+6,2024-25,unused future
+6,2025-26,unused future
+7,2011-12,warmup
+7,2012-13,warmup
+7,2013-14,train
+7,2014-15,train
+7,2015-16,train
+7,2016-17,train
+7,2017-18,train
+7,2018-19,train
+7,2019-20,train
+7,2020-21,validation
+7,2021-22,evaluation
+7,2022-23,unused future
+7,2023-24,unused future
+7,2024-25,unused future
+7,2025-26,unused future
+8,2011-12,warmup
+8,2012-13,warmup
+8,2013-14,train
+8,2014-15,train
+8,2015-16,train
+8,2016-17,train
+8,2017-18,train
+8,2018-19,train
+8,2019-20,train
+8,2020-21,train
+8,2021-22,validation
+8,2022-23,evaluation
+8,2023-24,unused future
+8,2024-25,unused future
+8,2025-26,unused future
+9,2011-12,warmup
+9,2012-13,warmup
+9,2013-14,train
+9,2014-15,train
+9,2015-16,train
+9,2016-17,train
+9,2017-18,train
+9,2018-19,train
+9,2019-20,train
+9,2020-21,train
+9,2021-22,train
+9,2022-23,validation
+9,2023-24,evaluation
+9,2024-25,unused future
+9,2025-26,unused future
+10,2011-12,warmup
+10,2012-13,warmup
+10,2013-14,train
+10,2014-15,train
+10,2015-16,train
+10,2016-17,train
+10,2017-18,train
+10,2018-19,train
+10,2019-20,train
+10,2020-21,train
+10,2021-22,train
+10,2022-23,train
+10,2023-24,validation
+10,2024-25,evaluation
+10,2025-26,unused future
+11,2011-12,warmup
+11,2012-13,warmup
+11,2013-14,train
+11,2014-15,train
+11,2015-16,train
+11,2016-17,train
+11,2017-18,train
+11,2018-19,train
+11,2019-20,train
+11,2020-21,train
+11,2021-22,train
+11,2022-23,train
+11,2023-24,train
+11,2024-25,validation
+11,2025-26,evaluation

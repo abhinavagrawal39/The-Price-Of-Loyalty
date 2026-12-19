@@ -1,0 +1,41 @@
+.venv/
+.venv-verify/
+.python311/
+__pycache__/
+*.py[cod]
+
+# Keep downloaded source snapshots with the separately archived dataset release.
+data/raw/*
+!data/raw/manifest.json
+!data/raw/cricsheet_LICENSE.txt
+!data/raw/cricsheet_README.txt
+
+# Local configuration, authentication and tool caches
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Mixed-source release tables and fixture-level exports are reproduced locally.
+data/processed/*
+!data/processed/data_source_manifest.csv
+reports/phase_3_1/predictions.csv
+reports/phase_3_2/predictions.csv
+reports/phase_4_2/predictions.csv
+reports/phase_5/primary.csv
+reports/phase_5/common.csv
+reports/phase_5/fixture_audit.csv
+reports/phase_5/residuals.csv
+
+# Historical absolute paths, separately supplied PDF, and local audit scratch.
+reports/baseline_checksums.csv
+/ecocirclebyop.pdf
+/.vscode/
+/loyalty-before*.csv
+/loyalty-checkpoint-before.csv

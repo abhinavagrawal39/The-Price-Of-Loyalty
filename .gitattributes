@@ -1,0 +1,3 @@
+# Preserve release notices, manifest hashes, and byte-checked research outputs.
+data/** -text
+reports/** -text
