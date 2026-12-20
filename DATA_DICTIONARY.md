@@ -2,7 +2,7 @@
 
 ## V2 field families
 
-The tables below describe the original 57-column release. The v2 master retains the historical identifiers. It adds the following field families; the [variable-level availability manifest](data/processed/feature_availability_manifest.csv) enumerates the full schema.
+I keep the original 57-column dictionary below for replication. The v2 master retains the historical identifiers and adds the following field families; the [variable-level availability manifest](data/processed/feature_availability_manifest.csv) enumerates the full schema.
 
 | Family | Meaning and unit |
 | --- | --- |

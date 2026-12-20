@@ -1,6 +1,6 @@
 # Sample construction
 
-Membership and its reasons live in [sample_membership.csv](data/processed/sample_membership.csv). Select rows in the master with the desired S flag equal to 1. Samples overlap. Summing their sizes double counts matches. The [coverage summary](data/processed/sample_coverage_summary.csv) gives counts and distributions, the [intersection table](data/processed/sample_overlap.csv) gives pairwise overlap and the [exclusion table](data/processed/sample_exclusions.csv) counts overlapping reasons.
+I record sample membership and exclusion reasons in [sample_membership.csv](data/processed/sample_membership.csv). To reproduce a sample, select rows in the master with its S flag equal to 1. The samples overlap, so I do not add their sizes as if they were separate sets of matches. The [coverage summary](data/processed/sample_coverage_summary.csv) gives counts and distributions, the [intersection table](data/processed/sample_overlap.csv) gives pairwise overlap and the [exclusion table](data/processed/sample_exclusions.csv) counts overlapping reasons.
 
 ![Prior wins and losses across expected-probability intervals in the primary sample](reports/primary_probability_support.png)
 
@@ -21,5 +21,5 @@ Membership and its reasons live in [sample_membership.csv](data/processed/sample
 
 S1_attributable_overlap optionally admits a shared venue-day if the association separately reported its men's gate. All other primary conditions still apply. Potential overlap alone does not establish that one ticket covered both events.
 
-The v2 home assignment audit uses the checked match number, unordered participants and explicit matrix orientation. Use S0 when replicating the first release. Reapplying its text description to corrected v2 fields can change membership. The sample-specific prior-result summaries use the immediately preceding fixture except for S9. At master level some prior fixtures have probabilities but no binary result.
+The v2 home assignment audit uses the checked match number, unordered participants and explicit matrix orientation. I use S0 to replicate the first release. Reapplying its description to the corrected v2 fields can change membership. The sample-specific prior-result summaries use the immediately preceding fixture except for S9. At master level some prior fixtures have probabilities but no binary result.
 
