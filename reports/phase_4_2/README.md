@@ -1,6 +1,6 @@
 ﻿# Forward evaluation of ridge logistic probabilities
 
-I generated home-win forecasts for all 548 fixtures in the eleven evaluation seasons. I scored the same 531 decisive regulation results for every comparison. Smoothed form gave the lowest pooled Brier score, but adding it to Elo-only ridge improved only four seasons. I retain legacy Elo as the predetermined primary attendance expectation.
+I generated home-win forecasts for all 548 fixtures in the eleven evaluation seasons. Among the seven Phase 4.2 comparators, smoothed ridge had the lowest pooled Brier score (.247032). Released candidate Elo scored .245342 on the same 531 decisive fixtures in Phase 3.1. Adding smoothed form to Elo-only ridge improved four of eleven seasons. I retain legacy Elo as the predetermined primary attendance expectation.
 
 | Forecast | Brier | Log loss | Accuracy | Observed minus forecast, pp |
 |---|---:|---:|---:|---:|

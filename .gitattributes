@@ -1,3 +1,11 @@
-# Preserve release notices, manifest hashes, and byte-checked research outputs.
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+# Preserve source inventories and byte-checked generated tables and figures.
 data/** -text
 reports/** -text
+reports/**/*.csv whitespace=cr-at-eol
+reports/phase_*/README.md text eol=lf
+reports/phase_*_checkpoint.md text eol=lf

@@ -16,15 +16,4 @@ The 85% rule scored worse in 2016–17, 2021–22 and 2025–26. Its paired Brie
 
 ## Reproduction and environment
 
-I used the project's .venv-verify interpreter (Python 3.11.9), NumPy 2.4.6, Matplotlib 3.10.7, beautifulsoup4 4.13.5 and tzdata 2026.5. Its installed packages satisfied pip check. Isolated imports resolved inside its own site-packages. The older .venv launcher points to a missing Python installation. No package install or upgrade was needed. The workspace settings select .venv-verify by default and expose scripts to Pylance. If VS Code has a saved interpreter choice, run **Python: Select Interpreter**, choose **Enter interpreter path**, then select **.venv-verify/Scripts/python.exe** in the project root. Runtime and test imports were verified. The live editor's selected interpreter and diagnostics were not observed.
-
-~~~powershell
-.\.venv-verify\Scripts\python.exe -I -m pip list --disable-pip-version-check
-.\.venv-verify\Scripts\python.exe -I -m pip check
-.\.venv-verify\Scripts\python.exe -I -c "import sys,numpy,matplotlib.pyplot,bs4,tzdata;print(sys.executable,sys.version);print(numpy.__file__,matplotlib.pyplot.__file__);print(sys.path)"
-Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
-.\.venv-verify\Scripts\python.exe -B scripts/phase_3_2.py
-.\.venv-verify\Scripts\python.exe -B -m unittest discover -s tests -v
-~~~
-
-All 25 tests passed, including a temporary-directory Phase 3.1 integration run, an unequal-rating unresolved tie and the controlled retention tests. I compared SHA-256 hashes with Get-FileHash: all 131 original data paths and hashes matched the release inventories, all six Phase 3.1 files matched the pre-run snapshot, and repeating Phase 3.2 produced byte-identical CSVs and PDF.
+I used Python 3.11.9 with the pinned dependencies. After reproducing the fixed benchmarks, run `python -B scripts/phase_3_2.py`. The controlled-retention tests compare the full-retention forecasts with the released legacy probabilities and check transitions at every season boundary. Repeated runs produced byte-identical CSVs and the same transition figure. [Reproduction instructions](../../README.md)
