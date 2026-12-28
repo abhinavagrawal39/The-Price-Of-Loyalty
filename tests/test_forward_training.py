@@ -17,6 +17,18 @@ from phase_3_2 import fixed_rows
 
 
 class ForwardTraining(unittest.TestCase):
+    def test_bfgs_retry_preserves_inputs_and_records_failure(self):
+        from types import SimpleNamespace
+        from unittest.mock import call, patch
+        from phase_4_2 import fit_checked
+        x=np.array([[-1.],[1.]])
+        y=np.array([0.,1.])
+        with patch("phase_4_2.fit_ridge",side_effect=[RuntimeError("precision loss"),SimpleNamespace()]) as solver:
+            accepted=fit_checked(x,y,.01)
+            self.assertEqual(solver.call_args_list,[call(x,y,.01),call(x,y,.01,c2=.1)])
+            self.assertEqual(accepted.first_failure,"precision loss")
+            self.assertEqual(accepted.line_search_c2,.1)
+
     def test_tie_and_isolation(self):
         self.assertEqual(select([dict(validation_brier=.24,penalty=p) for p in PENALTIES])["penalty"],1.)
         x=np.arange(20,dtype=float).reshape(-1,1)

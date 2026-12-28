@@ -32,6 +32,7 @@ reports/phase_5/primary.csv
 reports/phase_5/common.csv
 reports/phase_5/fixture_audit.csv
 reports/phase_5/residuals.csv
+reports/phase_6_2/calendar_audit.csv
 
 # Historical absolute paths, separately supplied PDF, and local audit scratch.
 reports/baseline_checksums.csv
@@ -39,3 +40,4 @@ reports/baseline_checksums.csv
 /.vscode/
 /loyalty-before*.csv
 /loyalty-checkpoint-before.csv
+/reports/health_assessment_3/

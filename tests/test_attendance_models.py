@@ -70,3 +70,68 @@ class AttendanceModels(unittest.TestCase):
                 b[-3:]=[0,r["p"]-.5,0]
                 self.assertAlmostEqual(100*(np.exp(a@beta)/np.exp(b@beta)-1),r["percent"])
                 self.assertAlmostEqual(np.sqrt((a-b)@cov@(a-b)),r["crv1_se"])
+
+    def test_common_exports_in_temporary_directory(self):
+        import csv
+        from tempfile import TemporaryDirectory
+        from phase_5 import main
+
+        forward={r["match_id"]:r for r in report_rows("phase_4_2/predictions.csv")}
+        with TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            main(out)
+            def exported(name):
+                with (out/(name+".csv")).open(encoding="utf8",newline="") as f:
+                    return list(csv.DictReader(f))
+            rows=exported("common")
+            common=[r for r in self.release.values() if r["home_previous_match_id"] in forward]
+            self.assertEqual([r["match_id"] for r in rows],[r["match_id"] for r in common])
+            base=design(common)
+            # The earlier design places three exposures before its last three controls.
+            controls=np.column_stack((base[:,:-6],base[:,-3:]))
+            y=np.log([int(r["attendance"]) for r in common])
+            w=np.array([int(r["home_previous_match_score"]) for r in common])
+            comps={r["method"]:r for r in exported("expectation_comparison") if r["sample"]=="common"}
+            all_diag=exported("residuals")
+            contrasts=exported("contrasts")
+            summaries={r["method"]:r for r in exported("regressions") if r["sample"]=="common"}
+            for method in ("legacy","partial","candidate","elo","raw","smoothed"):
+                q=[]
+                for r in common:
+                    previous=forward[r["home_previous_match_id"]]
+                    if method=="candidate":
+                        p=float(r["home_previous_win_probability_candidate"])
+                    else:
+                        p=float(previous[method])
+                        if previous["away_team"]==r["home_team"]:
+                            p=1-p
+                    q.append(p)
+                np.testing.assert_allclose(q,[float(r[method+"_q"]) for r in rows])
+                centered=np.array(q)-.5
+                x=np.column_stack((controls,w,centered,w*centered))
+                Q,R=np.linalg.qr(x)
+                beta=np.linalg.solve(R,Q.T@y)
+                residual=y-x@beta
+                clubs=np.array([r["home_team"] for r in common])
+                scores=[np.linalg.solve(R,Q[clubs==club].T@residual[clubs==club]) for club in sorted(set(clubs))]
+                g=len(scores)
+                cov=np.asarray(scores).T@scores*(g/(g-1))*(len(y)-1)/(len(y)-len(beta))
+                self.assertAlmostEqual(float(comps[method]["crv1_se"]),np.sqrt(cov[-1,-1]))
+                cells=[r for r in contrasts if r["sample"]=="common" and r["method"]==method]
+                self.assertCountEqual([float(r["p"]) for r in cells],[.35,.5,.65])
+                for cell in cells:
+                    v=np.zeros(len(beta))
+                    v[-3:]=[1,0,float(cell["p"])-.5]
+                    self.assertAlmostEqual(float(cell["log_difference"]),v@beta)
+                    self.assertAlmostEqual(float(cell["crv1_se"]),np.sqrt(v@cov@v))
+                    self.assertAlmostEqual(float(cell["percent"]),100*np.expm1(v@beta))
+                h=np.sum(Q**2,axis=1)
+                mse=residual@residual/(len(y)-len(beta))
+                standardized=residual/np.sqrt(mse*(1-h))
+                self.assertAlmostEqual(float(comps[method]["estimate"]),beta[-1])
+                self.assertAlmostEqual(float(summaries[method]["r_squared"]),1-residual@residual/sum((y-y.mean())**2))
+                diag=[r for r in all_diag if r["sample"]=="common" and r["method"]==method]
+                self.assertEqual([r["match_id"] for r in diag],[r["match_id"] for r in common])
+                for k,expected in (("residual",residual),("leverage",h),("standardized_residual",standardized),
+                                   ("cooks_d",standardized**2*h/(len(beta)*(1-h)))):
+                    np.testing.assert_allclose([float(r[k]) for r in diag],expected,atol=1e-9)

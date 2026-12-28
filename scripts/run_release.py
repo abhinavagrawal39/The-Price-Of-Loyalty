@@ -1,6 +1,6 @@
 """Run both releases offline, test them, and optionally verify a second complete build."""
 import argparse,hashlib,io,unittest
-from common import OUT,ROOT,read,write
+from common import OUT,ROOT
 import run_pipeline
 from v2_build import build
 from v2_audit import main as audit
@@ -34,7 +34,11 @@ def main():
         if hashes!=expected:raise ValueError("Processed files differ from the pinned release. Compare the SHA-256 inventory.")
     else:
         pins.write_text("file,sha256\n"+"".join(f"{k},{v}\n" for k,v in hashes.items()),encoding="utf8")
-    tests=unittest.defaultTestLoader.discover(str(ROOT/"tests"))
+    # A dataset rebuild precedes the downstream forecast and attendance exports.
+    tests=unittest.TestSuite(
+        unittest.defaultTestLoader.discover(str(ROOT/"tests"),pattern=module)
+        for module in ("test_pipeline.py","test_v2.py","test_release_tables.py")
+    )
     buf=io.StringIO()
     result=unittest.TextTestRunner(stream=buf,verbosity=2).run(tests)
     msg=buf.getvalue()
