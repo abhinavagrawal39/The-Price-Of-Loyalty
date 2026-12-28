@@ -16,4 +16,4 @@ The 85% rule scored worse in 2016–17, 2021–22 and 2025–26. Its paired Brie
 
 ## Reproduction and environment
 
-I used Python 3.11.9 with the pinned dependencies. After reproducing the fixed benchmarks, run `python -B scripts/phase_3_2.py`. The controlled-retention tests compare the full-retention forecasts with the released legacy probabilities and check transitions at every season boundary. Repeated runs produced byte-identical CSVs and the same transition figure. [Reproduction instructions](../../README.md)
+I used Python 3.11.9 with the pinned dependencies. After reproducing the fixed benchmarks, run `python -B scripts/phase_3_2.py`. The controlled-retention tests compare the full-retention forecasts with the released legacy probabilities and check transitions at every season boundary. Repeated runs produced byte-identical CSVs and the same transition figure. [Reproduction instructions](../../reproduction.md)

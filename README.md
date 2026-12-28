@@ -1,78 +1,37 @@
 # The Price of Loyalty
 
-I wanted to understand whether a home crowd responds differently to a win or a loss depending on how likely the club was to win in the first place. I use the men's Big Bash League (BBL) to study that question. For each home fixture, I look at its attendance and the outcome of the club's immediately preceding fixture in the same season, wherever that match was played.
+Does a win draw a bigger crowd to a club’s next home game if the win was unexpected? I studied this question in the men’s Big Bash League (BBL). I compared attendance after wins and losses at different pre-match win probabilities, using the home club’s immediately preceding fixture in the same season, wherever it played.
 
-## Fixtures and expectations
+## Building the dataset
 
-I matched fixture records and published gates across 15 seasons, from 2011–12 to 2025–26. Of 684 fixtures, 679 have accepted attendance counts. My primary sample contains 355 regular-season home gates at usual grounds across eight franchises. I exclude the two pandemic seasons, shared venue-days and fixtures without a decisive previous regulation result. The current match can have any result. [Sample definitions](SAMPLE_DEFINITIONS.md) · [Coverage and exclusions](reports/feasibility_report.md)
+I collected 15 seasons of fixture records from 2011–12 to 2025–26. I extracted dates, teams, venues and attendance from saved Wikipedia season pages, reading both match summaries and attendance tables. After standardising club and ground names, I matched fixtures to Cricsheet results by date and team pair. I checked home designations against the fixture listings because scorecard order sometimes differed.
 
-I use legacy Elo as a proxy for the expectation before the previous fixture. I freeze ratings at the start of each playing date and take the probability from the current home club’s perspective, including when it played away last time. I compared alternative forecasts on 531 decisive fixtures from 548 fixtures in eleven held-out seasons. For the ridge logistic models I trained on earlier seasons, selected the penalty on the preceding season and refitted before forecasting.
+The panel contains **684 fixtures**, including 662 with Cricsheet IDs. I kept competing crowd figures in a ledger and checked eight disputed fixtures against organiser reports and cited event records. I accepted 679 attendance counts, including two documented closed-door zeros, and left five unknown gates blank. [Data audit](reports/data_quality_report_v2.md) · [Coverage](reports/feasibility_report.md)
 
-Lower Brier scores indicate more accurate probabilities. Keeping 85% of each club’s rating deviation across seasons improved the pooled score from .250142 to .248140 with the other Elo settings fixed. Adding smoothed recent form to Elo-only ridge improved its score from .247250 to .247032, but helped in only four seasons. Raw form improved training fit and worsened forward performance. Even smoothed ridge assigned 492 of 531 games probabilities between .40 and .60, with a mean forecast of .502 against an observed home-win rate of .553 in that bin. Candidate Elo scored .245342 on the same fixtures. I retained the predetermined legacy measure for the attendance analysis. [Fixed benchmarks](reports/phase_3_1/README.md) · [Retention comparison](reports/phase_3_2/README.md) · [Forward scores and calibration](reports/phase_4_2/README.md)
+For the **355-fixture primary sample**, I required a Cricsheet ID and positive attendance at a usual home ground in the regular season. I excluded the two pandemic seasons and venue-days shared with the women’s league. The preceding fixture had to have a win probability and a decisive result in regulation. The current result could be anything. That left 172 previous wins and 183 losses across eight clubs. [Sample rules](SAMPLE_DEFINITIONS.md)
 
-## Attendance after a win or a loss
+## Estimating expectations
 
-I regress natural log attendance on the previous win indicator, the prior win probability centered at .50, and their interaction. I include venue, season and visiting-franchise fixed effects and control for weekends, public holidays, local rivalry, fixture spacing and season progression. The interaction estimate is **0.406392**. At common controls, the fitted win–loss difference in log attendance rises by .0406 when the prior win probability rises by ten percentage points. [Attendance estimates](reports/phase_5/README.md)
+I chose legacy Elo in advance as a proxy for expectations. I froze ratings at the start of each playing date. If the club had played away, I subtracted the host’s win probability from one. I evaluated forecasts on 531 decisive fixtures across eleven held-out seasons. For each season, I trained ridge logistic models on earlier seasons, selected the penalty on the season immediately before the forecast and refitted using both samples.
 
-| Prior win probability | Fitted geometric-mean attendance difference after a win versus a loss |
-| --- | ---: |
-| 35% | −4.87% |
-| 50% | +1.11% |
-| 65% | +7.47% |
+The pooled Brier score fell from .250142 for legacy Elo to .248140 when I retained 85% of each club’s rating deviation between seasons. Lower scores are better. Candidate Elo, which also changed the update rate and home advantage, scored .245342. I kept legacy Elo for the attendance analysis. [Rating rules](FEATURE_ENGINEERING.md) · [Elo benchmarks](reports/phase_3_1/README.md) · [Offseason comparison](reports/phase_3_2/README.md)
 
-Only 13 prior wins and 10 losses lie within .025 of the .65 contrast. With eight home franchises I enumerated all 256 franchise sign patterns in the restricted wild cluster bootstrap. Twenty were at least as extreme as the observed statistic at zero (p = .078125). The detected 95% confidence set was [−.07275, .83485]. The interaction is inconclusive at 5%, and shared opponents and previous fixtures can link the clusters. [Inference and influence](reports/phase_6_1/README.md)
+Raw recent form improved training fit but hurt forward performance. Smoothed form lowered the pooled score from .247250 for Elo-only ridge to .247032, but improved forecasts in just four of eleven seasons. [Forecast comparisons](reports/phase_4_2/README.md)
 
-Local derbies drew an average of 34,450 spectators against 20,781 at other fixtures. Omitting rivalry on the same 355 gates reduced the interaction to .00524. Restricting the sample to the 325 non-derbies gave .46456 with a franchise-clustered standard error of .271130. Expectations also matter for the magnitude. On the 264 fixtures covered by all forecasts, the interaction ranged from .2455 with smoothed ridge to .6013 with 85% Elo retention. All six common-sample descriptive intervals included zero. These conditional associations cannot identify individual loyalty, spectator beliefs or when people bought their tickets. [Robustness comparisons and derby diagnostics](reports/phase_6_2/README.md)
+## Attendance after wins and losses
 
-My proposal and research records specify the interaction. The first relevant Git commit already contains attendance estimates, so the history cannot independently establish when I chose the specification. [Research plan](docs/research_plan.md) · [Pre-estimation design record](reports/phase_2_2_checkpoint.md)
+I regressed log attendance on the previous win indicator, the prior win probability centred at .50 and their interaction. I included venue, season and visiting-club fixed effects and controlled for weekends, public holidays, rivalry, fixture spacing and season progression.
 
-## Reproducing my results
+The interaction estimate was **0.406392**. Holding the controls fixed, the fitted win–loss gap in log attendance rose by .0406 for each ten-percentage-point increase in the prior win probability. The fitted geometric-mean attendance difference after a win versus a loss was **−4.87%** at 35%, **+1.11%** at 50% and **+7.47%** at 65%. Only 13 wins and 10 losses fell within 2.5 percentage points of 65%. [Attendance estimates](reports/phase_5/README.md)
 
-Extract the separately supplied verified BBL v2 archive at the project root, preserving its original `data/raw/` and `data/processed/` trees. The repository retains the [processed fingerprints](reports/release_checksums.csv), [raw inventory](data/processed/data_source_manifest.csv) and attribution notices. A fresh checkout requires those archived files.
+With only eight home clubs, I enumerated all 256 sign patterns for a restricted wild cluster bootstrap. The two-sided **p-value was 0.078125** and the detected 95% confidence set was [−.07275, .83485]. The interaction remains inconclusive at 5%. Shared opponents and previous fixtures can link clubs. [Inference](reports/phase_6_1/README.md)
 
-I used 64-bit Python 3.11.9 on Windows. In an activated Python 3.11 environment, run these commands from the project root in PowerShell. The full test suite reads fixture exports produced by the preceding commands.
+Rivalry mattered. Omitting it on the same 355 fixtures reduced the interaction to .00524. Using only the 325 non-derbies gave .46456 with a clustered standard error of .271130. On the 264 fixtures common to all forecasts, estimates ranged from .2455 to .6013, with all six descriptive intervals including zero. [Robustness checks](reports/phase_6_2/README.md)
 
-~~~powershell
-python -m pip install -r requirements.txt
-$env:OPENBLAS_NUM_THREADS = '1'
-python -m pip check
-python -B scripts/phase_2_2.py
-python -B scripts/phase_3_1.py
-python -B scripts/phase_3_2.py
-python -B scripts/phase_4_1.py
-python -B scripts/phase_4_2.py
-python -B scripts/phase_5.py
-python -B scripts/phase_6_1.py
-python -B scripts/phase_6_2.py
-python -B -m unittest discover -s tests -v
-~~~
+These are conditional associations. Elo cannot tell me what supporters believed, and aggregate attendance cannot reveal individual loyalty, ticket timing or a causal response. My proposal and design record specify the interaction. The first relevant Git commit already contains estimates, so Git history alone cannot establish when I chose it. [Research plan](docs/research_plan.md) · [Design record](reports/phase_2_2_checkpoint.md)
 
-One OpenBLAS thread is my numerical reproduction convention. These commands regenerate the ignored fixture-level predictions, attendance datasets, matching audit, residuals and Phase 6.2 calendar audit. With the complete original archive and curl available, the optional offline data rebuild is `python -B scripts/run_release.py --verify-repeat`. It checks the preserved v1 master, rebuilds the processed CSVs twice, compares their fingerprints and runs the dataset tests. Run the sequence above for downstream outputs and full integration verification. For historical replication, `python scripts/run_pipeline.py` rebuilds v1, whose original sample uses `analysis_eligible`. S1 defines the revised primary sample.
+## Reproduction and sources
 
-## Project files
+The analysis and tests require the separately supplied verified BBL v2 archive. The [reproduction guide](reproduction.md) gives the setup, commands and checksums. [Data dictionary](DATA_DICTIONARY.md) · [Limitations](DATA_LIMITATIONS.md) · [Source notes](DATA_SOURCES.md)
 
-| Path | What I keep there |
-| --- | --- |
-| [scripts/](scripts/) | Data collection, matching, validation, rating histories, forecast models and attendance regression |
-| [tests/](tests/) | Checks of the data, chronological forecasts and econometric calculations |
-| [docs/research_plan.md](docs/research_plan.md) | Research questions, specifications and inference plan |
-| [reports/](reports/) | Statistical tables, figures and supporting analyses |
-| [DATA_SOURCES.md](DATA_SOURCES.md) | Original sources, attribution and access conditions |
-| [DATA_DICTIONARY.md](DATA_DICTIONARY.md) | Variable definitions and units |
-| [FEATURE_ENGINEERING.md](FEATURE_ENGINEERING.md) | Rating, form and other feature calculations |
-| [FEATURE_AVAILABILITY.md](FEATURE_AVAILABILITY.md) | Information available at each forecast cutoff |
-| [SAMPLE_DEFINITIONS.md](SAMPLE_DEFINITIONS.md) | Inclusion criteria and sensitivity samples |
-| [DATA_LIMITATIONS.md](DATA_LIMITATIONS.md) | Missingness and limitations |
-| [DATA_CHANGELOG.md](DATA_CHANGELOG.md) | Changes between the two releases |
-
-The [feasibility report](reports/feasibility_report.md) and [v2 quality audit](reports/data_quality_report_v2.md) document coverage and exclusions. Some links in the data documentation point to files from the separate archive and will resolve after extraction.
-
-## Data sources and attribution
-
-I use match data from [Cricsheet](https://cricsheet.org/), under the [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/). I retain the original men's archive [README](data/raw/cricsheet_README.txt) and [licence](data/raw/cricsheet_LICENSE.txt), and credit Cricsheet in research outputs.
-
-I also use Wikipedia season articles for fixture and attendance evidence. Adaptations of article content require attribution and the applicable share-alike terms; permanent revision links identify the source versions. See the [Wikimedia terms of use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-
-Where published numerical counts disagree, I retain the available evidence and document my selection in the attendance ledger and conflict table. Supplementary reports from Cricket Australia, WA Cricket, QSport, Austadiums and other publishers provide individual numerical facts, not permission to reproduce their articles, photographs or proprietary databases. The archived source files remain separate. Two examples of the source checks are Cricket Australia's [January 2026 attendance report](https://www.cricket.com.au/news/4427962/record-single-day-attendance-for-big-bash-leagues) and [January 2021 relocation notice](https://www.cricket.com.au/news/3309800). The full [source notes](DATA_SOURCES.md) include weather, holiday and location data and their respective conditions.
-
-Attendance is not ticket sales or a count of distinct people across events. I preserve documented closed-door zeros, leave unknown attendance blank and flag shared admission. See the [data limitations](DATA_LIMITATIONS.md) before interpreting the estimates.
+I use [Cricsheet](https://cricsheet.org/) match data under the [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/) and retain the original [README](data/raw/cricsheet_README.txt) and [licence](data/raw/cricsheet_LICENSE.txt). I credit Wikipedia contributors through permanent revision links and retain the applicable [Wikimedia terms](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) requirements. I used individual figures from Cricket Australia, WA Cricket, QSport, Austadiums and other publishers. The source notes document the evidence and reuse conditions.
