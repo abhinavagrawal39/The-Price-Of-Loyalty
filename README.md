@@ -35,3 +35,7 @@ These are conditional associations. Elo cannot tell me what supporters believed,
 The analysis and tests require the separately supplied verified BBL v2 archive. The [reproduction guide](reproduction.md) gives the setup, commands and checksums. [Data dictionary](DATA_DICTIONARY.md) · [Limitations](DATA_LIMITATIONS.md) · [Source notes](DATA_SOURCES.md)
 
 I use [Cricsheet](https://cricsheet.org/) match data under the [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/) and retain the original [README](data/raw/cricsheet_README.txt) and [licence](data/raw/cricsheet_LICENSE.txt). I credit Wikipedia contributors through permanent revision links and retain the applicable [Wikimedia terms](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) requirements. I used individual figures from Cricket Australia, WA Cricket, QSport, Austadiums and other publishers. The source notes document the evidence and reuse conditions.
+
+## Author
+
+Abhinav Agrawal
